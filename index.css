@@ -1,9 +1,19 @@
 @font-face {
     font-family: dos;
-    src: url(/win12/fonts/dos.ttf);
+    src: url(assets/dos.ttf);
 }
+
+@font-face {
+    font-family: ui;
+    src: url(assets/Haiyanzhishidongdong-Regular-2.ttf);
+}
+
 #screen_container > div > *,.container > div >*{
      font-family: dos !important;
+}
+
+*:not(#screen_container > div > *,.container > div >*){
+    font-family: ui;
 }
 
 span{

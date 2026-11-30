@@ -229,9 +229,9 @@
 
 3.相关内容
 <br /><br />
-<a onclick="location.replace(`license.html/#help.md`)">帮助&许可</a>
+<a onclick="location.replace(`license.html#/help.md`)">帮助&许可</a>
 <br /><br />
-<a onclick="location.replace('license.html/#other.md')">模拟器说明&截图</a>
+<a onclick="location.replace('license.html#/other.md')">模拟器说明&截图</a>
 <br /><br />
 <button onclick="confirm('确定要永久删除背景吗？')?localStorage.setItem('rembg',true)&&document.querySelector('canvas').remove():0">移除背景（刷新生效）</button>
 <br /><br />
@@ -256,7 +256,7 @@ window.addEventListener("load",function(){
 if(navigator.deviceMemory >= 8&&!localStorage.getItem('rembg')){
     const app = LiquidBackground(document.getElementById('canvas'))
     window.app =app;
-    app.loadImage('/assets/black.png')
+    app.loadImage('assets/black.png')
     app.liquidPlane.material.metalness = 0.75
     app.liquidPlane.material.roughness = 0.25
     app.liquidPlane.uniforms.displacementScale.value = 5
