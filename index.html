@@ -5,7 +5,7 @@
     <meta name="keywords" content="虚拟机,网页虚拟机,在线虚拟机,免费虚拟机">
     <meta http-equiv="content-type" content="text/html;charset=utf-8">
     <title>网页虚拟机主页 | Reducedradius的工具页面</title>
-    <script src="/global.js"></script>
+    <script src="global.js"></script>
     <script src="lib/mdui.min.js"></script>
     <link rel="stylesheet" href="lib/mdui.min.css">
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
@@ -229,9 +229,9 @@
 
 3.相关内容
 <br /><br />
-<a onclick="location.replace(`/help.md`)">帮助&许可</a>
+<a onclick="location.replace(`help.md`)">帮助&许可</a>
 <br /><br />
-<a onclick="location.replace('/other.md')">模拟器说明&截图</a>
+<a onclick="location.replace('other.md')">模拟器说明&截图</a>
 <br /><br />
 <button onclick="confirm('确定要永久删除背景吗？')?localStorage.setItem('rembg',true)&&document.querySelector('canvas').remove():0">移除背景（刷新生效）</button>
 <br /><br />
@@ -252,7 +252,7 @@ window.addEventListener("load",function(){
 })
 </script>
 <script type="module">
-    import LiquidBackground from "/library/js/liquid.js"
+    import LiquidBackground from "lib/liquid.js"
 if(navigator.deviceMemory >= 8&&!localStorage.getItem('rembg')){
     const app = LiquidBackground(document.getElementById('canvas'))
     window.app =app;
@@ -264,6 +264,6 @@ if(navigator.deviceMemory >= 8&&!localStorage.getItem('rembg')){
     app.setRainTime(.8)
 }
 </script>
-<span>使用本站此内容即表明您同意本站的<a href="/license.html#/widget/policy.md">《隐私政策》</a></span>
+
 </body>
 </html>
