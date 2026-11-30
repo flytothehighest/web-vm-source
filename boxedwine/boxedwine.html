@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>BoxedWine运行（多核）</title>
+    <meta name="description" content="boxedwine emulator">
+    <meta name="keywords" content="emulator,wine,windows,x86,PC,emscripten,web assembly,wasm,boxedwine">
+    <meta name="author" content="James Bryant, Kevin O'Dwyer">
+      <link rel="stylesheet" type="text/css" href="boxedwine.css">
+      <script src="../../library/js/mdui.min.js"></script>
+      <link href="../../library/css/mdui.min.css" rel="stylesheet"></link>
+  </head>
+  <body>
+  <div id="loading">
+      <figure id="spinner" style="overflow: visible;">
+         <div class="spinner" style="margin-top: .5em; margin-left: auto; margin-right: auto;"></div>
+	  </figure>
+      <div class="emscripten" id="status">下载中...</div>
+      <div class="emscripten">
+          <progress value="0" max="100" id="progress"></progress>
+      </div>
+  </div>
+    <div>
+        <div class="emscripten">
+            正在运行：Wine 6.0（如果运行上传的程序，建议start -> Run -> D:\你的程序名.exe）<br />
+            <button id="startbtn" style="display: none" onclick="start()">开始</button>
+            <button id="uploadbtn"  onclick="document.getElementById('upload').click()" >上传文件至D盘</button>
+            <input style="display: none" id="upload" name="upload" onclick="document.getElementById('uploadbtn').click();" onchange="startWithFiles(event.target.files);"  type="file" multiple />
+            <button id="downloadbtn"   onclick="buildGetFilesModal();">获取D盘文件</button>
+            <a style="display: none" id="modalLink" href="#openModal">打开</a>
+           
+
+          <span id="sound-checkbox" style="display: none">
+              <input type="checkbox" id="soundToggle" onclick="toggleSound();" />打开声音
+          </span>
+          
+          <input type="checkbox" id="showConsole" onclick="toggleConsole();" >显示控制台
+          &nbsp;&nbsp;&nbsp;
+          <input type="checkbox" id="resize">重设大小
+          <input type="button" value="全屏" onclick="document.querySelector('canvas').requestFullscreen()">
+        </div>
+        <div id="dropzone">
+            <div class="emscripten_border">
+                <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+            </div>
+        </div>
+        <div>
+            <textarea class="emscripten" id="output" rows="8" style="display: none"></textarea>
+        </div>
+        <div id="openModal" class="modalDialog">
+            <div> <a href="#close" title="Close" class="close" onclick="closeGetFilesModal();">X</a>
+                <div>
+                    <h3>下载存储文件</h3>
+                    <input id="selectedItem" type="text" size="50" readonly>
+                    <button onclick="extract();">获取</button>
+                </div>
+                <div id="tree" class="scroll-style">
+                </div>
+                <div>
+                    <h3 id="loadStatus">加载中</h3>
+                </div>
+            </div>
+        </div>
+        <div id="openModalExe" class="modalDialog">
+            <div> <a id="openModalExeClick" href="#close" title="Close" class="close">[X]</a>
+                <div>
+                    <h3>执行文件</h3>
+                    <div id="message"></div>
+                    <div id="items" class="scroll-style"></div>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+        <script src="boxedwine-shell.js"></script>
+<script async type="text/javascript" src="boxedwine.js"></script>
+<script>
+    screen.width< screen.height?alert('您的设备使用此功能可能会使浏览器崩溃，不建议您访问本功能。'):null
+</script>
+  </body>
+</html>

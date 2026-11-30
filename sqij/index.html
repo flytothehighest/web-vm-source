@@ -1,0 +1,93 @@
+
+
+<!DOCTYPE html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="description" content="Spectrum移植版SQIJ！模拟器,由Reducedradius构建">
+    <title>Spectrum SQIJ！(无法玩的游戏) 模拟器</title>
+    <script src="/global.js"></script>
+  </head>
+  <body>
+<button onclick="location.replace('../index.html')">返回</button>
+    <canvas id="canvas" style=" display: block; margin: 0 auto;"></canvas>
+     <button onclick="JSMAME.soft_reset();">系统重启（软重置）</button>
+     
+    <span>注意：如果想要进行破解（break）处理 
+      按下Caps + Shift+ Space 即可。
+      命令清除按下Shift+0；
+      <br />
+      <br />
+
+      关于此版本
+      发行时间：1987年
+      原说明书：
+      SQUIJ
+
+Squij was once a happy bird in the decadent days before the population
+holocaust.
+THEN THE FOOD RAN OUT.
+You control this mutant creature who will stop at nothing to satisfy its only
+driving life force ...
+INSATIABLE, FEROCIOUS, VIOLENT HUNGER.
+
+CONTROLS:
+<b>Z - Left
+X - Right(Z,X键因代码规定了键盘大写锁定而无法游玩)</b>
+L - Collect fruit/Change fruit to pass
+K - Up
+M - Down
+J - Open doors
+B - Shoot
+N - List objects
+
+HINTS & TIPS DEP.
+You must guide Squij through the underground labyrinth in search of the pieces
+of the Ener tree.
+These pieces, once found, must be assembled in the cave with the Great
+Platform.
+To pass through a doorway you need a pass, to get a pass ... well, that would
+be telling!
+<img src="/assets/SQIJ.jpg" ALT="SQIJ 封面">
+    </span>
+    <script type="text/javascript" src="es6-promise.js"></script>
+    <script type="text/javascript" src="browserfs.min.js"></script>
+    <script type="text/javascript" src="loader.js"></script>
+    <script type="text/javascript">
+     var emulator = new Emulator(document.querySelector("#canvas"),
+                                  null,
+                                  new MAMELoader(  
+{
+  "muted":"false",
+  "name": "ZX Spectrum",
+  "bios_filenames": [
+    "bios.zip"
+  ],
+  "peripherals": {
+    "dump":"house.z80"
+  },
+  "files":
+  [{"mountpoint":"/spectrum.zip","file":{"title":"Bios 文件","url":"bios.zip","optional":false,"cached":true}},
+  {"mountpoint":"/house.z80","file":{"title":"SQIJ！游戏","url":"house.z80","optional":false,"cached":true}},
+  {"mountpoint":"/spectrum.cfg","file":{"title":"配置文件","url":"spectrum.cfg","optional":true,"cached":true}}]
+  ,
+  "mame_driver": "spectrum",
+  "wasmjs_filename": "mamespectrum.js",
+  "wasm_filename": "spectrum.wasm",
+  "file_locations": {
+    "mamespectrum.wasm": "spectrum.wasm"
+  },
+  emulatorJS:"mamespectrum.js",
+}
+)
+                                
+                                                  );
+                                                   
+      emulator.start({ waitAfterDownloading: true });
+      if(screen.availWidth < screen.availHeight){
+        alert('很抱歉，无法在手机端使用该模拟器')
+        location.replace('/vm/index.html')
+      }
+    </script>
+    
+  </body>
+</html>

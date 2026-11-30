@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width" />
+<script src="/global.js"></script>
+<title>pce.js的 Atari ST模拟器 | ReducedRadius的工具页面</title>
+<style type="text/css">
+      .pcejs {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+        font-family: sans-serif;
+        border: 0px none;
+        padding: 0;
+      }
+      .pcejs-container {
+        margin-top: 32px;
+      }
+
+      .pcejs-canvas {
+        cursor: none;
+      }
+      h1 {
+        font-weight: normal;
+      }
+      h1 small {
+        color: #999;
+        font-size: 80%;
+      }
+      *{
+        user-select: none;
+      }
+    </style>
+</head>
+<body>
+<div class="pcejs pcejs-container">
+<h2>Atari ST OS模拟器,使用<a href="http://www.hampa.ch/pce/pce-atarist.html">pce</a></h2>
+<div class="pcejs pcejs-loading-status">下载中...</div>
+<div class="pcejs">
+<canvas class="pcejs pcejs-canvas" id="pcejs-canvas" oncontextmenu="event.preventDefault()" width="960" height="600"></canvas>
+
+</div>
+<p>
+<button onclick="location.replace('../')">返回</button>
+</div>
+<script type="text/javascript" src="bundle.js"></script>
+<script type="text/javascript">
+      // retarget mouse events on body
+      (function() {
+        var pcejsCanvas = document.getElementById('pcejs-canvas');
+
+        function retriggerEvent(event) {
+          if (event.pcejsRetriggered) return;
+
+          var retriggeredEvent = new MouseEvent(event.type, event);
+          retriggeredEvent.pcejsRetriggered = true;
+
+          pcejsCanvas.dispatchEvent(retriggeredEvent);
+        }
+
+        [
+          'mousedown',
+          'mouseenter',
+          'mouseleave',
+          'mousemove',
+          'mouseout',
+          'mouseover',
+          'mouseup',
+          'click',
+          'dblclick',
+        ].forEach(function(eventType) {
+          document.addEventListener(eventType, retriggerEvent);
+        });
+      })();
+
+      window.Module.canvas.onclick = function(){
+        document.querySelector('canvas').requestPointerLock()
+      }
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZX Spectrum模拟器,由Reducedradius构建">
+    <title>ZX Spectrum模拟器</title>
+    <script src="/global.js"></script>
+</head>
+<body>
+  <details>
+    <summary>信息</summary>
+    ZX Spectrum（发音为 /ˈzɛdˌɛks/，“Zed-Ex”）是一款8位个人家用计算机，由Sinclair Research Ltd.于1982年在英国发布。 该机由Sinclair以ZX Spectrum之名推出，以突出其彩色显示，区别于其前身ZX81的黑白画面。Spectrum最终共发布了八个不同型号，且在全球销量超过500万（不包括众多克隆版本）。 Spectrum是英国最早的主流家用电脑之一，其重要性与美国的Commodore 64相似。ZX Spectrum的推出引发了大量生产该机器软硬件的公司，其影响至今仍可见;有人认为它是推动英国IT产业发展的机器。克莱夫·辛克莱因“对英国工业的贡献”而被授予爵士称号。
+</details>
+    <button onclick="location.replace('../index.html')">返回</button>
+    请选择.z80文件：
+    <input type="file" onchange="if(!window.emulator){
+      if(this.files[0].name.includes('.z80')){
+    emu(window.URL.createObjectURL(this.files[0]))
+      }else{
+        confirm('您选择文件不包括.z80文件，可能不符合要求，您确定继续吗？')?emu(window.URL.createObjectURL(this.files[0])):0
+      }
+    }else{
+      alert('请刷新后重新选择！')
+    }">
+    没有该类型文件？试试<a href="games.zip" download="示例.zip">示例</a>。
+    <canvas id="canvas" style=" display: block; margin: 0 auto;"></canvas>
+     <button onclick="JSMAME.soft_reset();">系统重启（软重置）</button>
+    </span>
+    <script type="text/javascript" src="es6-promise.js"></script>
+    <script type="text/javascript" src="browserfs.min.js"></script>
+    <script type="text/javascript" src="loader.js"></script>
+    <script type="text/javascript">
+    function emu(url){
+     var emulator = new Emulator(document.querySelector("#canvas"),
+                                  null,
+new MAMELoader(  
+{
+  "muted":"false",
+  "name": "ZX Spectrum",
+  "bios_filenames": [
+    "bios.zip"
+  ],
+  "peripherals": {
+    "dump":url
+  },
+  "files":
+  [{"mountpoint":"/spectrum.zip","file":{"title":"Bios 文件","url":"bios.zip","optional":false,"cached":true}},
+  {"mountpoint":"/house.z80","file":{"title":"您的游戏","url":url,"optional":false,"cached":false}},
+  {"mountpoint":"/spectrum.cfg","file":{"title":"配置文件","url":"spectrum.cfg","optional":true,"cached":true}}]
+  ,
+  "mame_driver": "spectrum",
+  "wasmjs_filename": "mamespectrum.js",
+  "wasm_filename": "spectrum.wasm",
+  "file_locations": {
+    "mamespectrum.wasm": "spectrum.wasm"
+  },
+  emulatorJS:"mamespectrum.js",
+}
+) );
+     window.emulator = emulator;         
+      emulator.start({ waitAfterDownloading: true });
+}
+      if(screen.availWidth < screen.availHeight){
+        alert('很抱歉，无法在手机端使用该模拟器');
+        location.replace('/vm/index.html')
+      }
+    </script>
+</body>
+</html>

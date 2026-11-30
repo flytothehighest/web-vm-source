@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <script src="/global.js"></script>
+    <link rel="stylesheet" href="/global.css">
+    <meta name="description" content="Mac II的 Mini vMac模拟器(机型为 MacII),Mac II tour模拟器">
+    <title>Mac II tour（教程，非系统） | ReducedRadius的工具页面</title>
+	<style>
+		#controls {
+		display: inline-block;
+		vertical-align: top;
+		margin-top: 30px;
+		margin-right: 20px;
+      }
+      canvas{
+        cursor: none !important;
+      }
+	</style>
+  </head>
+  <body>
+	<span id='controls'>
+    <input type="button"  value="返回" onclick="location.replace('../')">
+    <input type="button" value="截图" onclick="
+       var a = document.createElement('a');
+      a.href = document.querySelector('canvas').toDataURL();
+      a.download = 'macII-'+new Date().toJSON()+'.png';
+      a.click()
+      ">
+		<span><input type="button" value="全屏" onclick="Module.requestFullscreen(false)">
+      <button onclick="
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:17}));//Ctrl
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:83}));//S
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:83}));//S
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:53}));//5
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:53}));//5
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:17}));
+   ">提速至32x</button>
+    <button onclick="
+    SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:17}));//Ctrl
+    SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:83}));//S
+    SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:83}));//S
+    SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:90}));//Z
+    SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:90}));//Z
+    SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:17}));
+    ">1x运行速度</button>
+    <button onclick="
+    SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:17}));//Ctrl
+    SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:83}));//S
+    SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:83}));//S
+    SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:50}));//2
+    SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:50}));//2
+    SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:17}));
+    ">默认运行速度</button>	
+      <span >注意:在正常关机条件下,系统才会存档虚拟机</span>
+		</span>
+	</span>
+
+    <canvas id="canvas" style="width: 50%; height: 50%; display: block; margin: 0 auto; filter: saturate(1.8) contrast(2)"></canvas>
+    
+    <script type="text/javascript" src="/DOSBOX/es6-promise.js"></script>
+    <script type="text/javascript" src="/dosbox/browserfs.min.js"></script>
+    <script type="text/javascript" src="loader.js"></script>
+    <script type="text/javascript">
+       if(!localStorage.getItem('mac_times')){
+         localStorage.setItem('mac_times',1)
+      }else{
+        localStorage.setItem('mac_times',1+Number(localStorage.getItem('mac_times')))
+       if(Number(localStorage.getItem('mac_times')) > 5){
+        window.stop()
+         document.body.remove();
+         window.fetch = undefined;
+         window.XMLHttpRequest = undefined;
+         document.documentElement.innerText = ('您已超过本页面访问限额。若您想要继续，您可以下载minivmac自行模拟，或者联系网页作者：645219231@qq.com以获得重新访问支持。')
+         alert('您已超过本页面访问限额。若您想要继续，您可以下载minivmac自行模拟，或者联系网页作者：645219231@qq.com以获得重新访问支持。')
+       }
+      }
+      var emulator = new Emulator(document.querySelector("#canvas"),
+        null,
+        new NP2Loader(NP2Loader.emulatorJS("minivmac2.js"),
+          NP2Loader.locateAdditionalEmulatorJS(locateAdditionalFiles),
+          NP2Loader.nativeResolution(640, 400),
+          NP2Loader.mountZip("minivmac",
+            NP2Loader.fetchFile("Mac ROM",
+              "macii.zip")),
+		  NP2Loader.mountZip("minivmac/test6en",
+            NP2Loader.fetchFile("系统映像",
+              "test6en.zip")),
+		NP2Loader.extraArgs(["/emulator/minivmac/test6en/2.dsk"])
+			  ));
+			  
+      emulator.start({ waitAfterDownloading: false });
+
+      setTimeout(e =>{
+        Module.setWindowTitle('Mac II tour（教程，非系统） | ReducedRadius的工具页面')
+      },900)
+
+      var locateAdditionalFiles = function(){}
+     
+    </script>
+  </body>
+</html>

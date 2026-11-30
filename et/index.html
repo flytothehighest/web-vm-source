@@ -1,0 +1,46 @@
+
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="description" content="E.T.Atari 2600版本模拟器,由Reducedradius构建。">
+    <title>E.T.（Atari,1982）模拟器</title>
+    <script src="/global.js"></script>
+  </head>
+  <body>
+注：按下TAB键唤起菜单，方向键,Ctrl+B键操作，2键开始。<br />
+参考资料：https://www.bilibili.com/video/BV1Bx411K76y ;<br />
+全称：The Extra-Terrestria（1982.12发布,Atari 2600【1977年发布】，据同名电影授权改编）,该游戏曾导致美国1983年开始的游戏危机。2014年曾经埋藏的卡带被挖出<br />
+本页面使用Emularity与MAME （载有Atari 2600模拟器）运行。<br />
+<br />
+此游戏玩法全靠运气，<a href="https://www.bilibili.com/video/av145648/">运气好可达61s</a>（由于开发时间暂短，存在擦边入洞等bug）
+而运气差可能根本无法通关。
+    <canvas id="canvas" style=" display: block; margin: 0 auto;"></canvas>
+    <button onclick="location.replace('../index.html')">返回</button>
+     <button onclick="JSMAME.soft_reset();">系统重启（软重置）</button>
+     <button onclick="window.location.replace('book.html')">查看原说明书部分内容</button>
+    </span>
+    <script type="text/javascript" src="es6-promise.js"></script>
+    <script type="text/javascript" src="browserfs.min.js"></script>
+    <script type="text/javascript" src="loader.js"></script>
+    <script type="text/javascript">
+     var emulator = new Emulator(document.querySelector("#canvas"),
+                                  null,
+                                  new MAMELoader(  
+                                    {"emulatorJS":"mamea2600.js",
+                                    "emulatorWASM":"mamea2600.wasm",
+                                    "fileSystemKey":"atari_2600_e.t._-_the_extra-terrestrial_1982_atari_jerome_domurat_howard_scott_wa",
+                                    "nativeResolution":{"width":704,"height":446},
+                                    "aspectRatio":1.5784753363228698,"scale":2,
+                                    "sample_rate":"48000","keep_aspect":false,"muted":true,
+                                    "mame_driver":"a2600","extra_mame_args":[""],"files":[{"mountpoint":"/atari_2600_e.t._-_the_extra-terrestrial_1982_atari_jerome_domurat_howard_scott_wa.bin","file":{"title":"游戏文件(8KB)","url":"et.bin","optional":false,"cached":true}},{"mountpoint":"/a2600.cfg","file":{"title":"配置文件","url":"a2600.cfg","optional":true,"cached":true}}],"peripheral":{"cart":["atari_2600_e.t._-_the_extra-terrestrial_1982_atari_jerome_domurat_howard_scott_wa.bin"]},"emulator_arguments":["a2600","-verbose","-rompath","emulator","-window","-nokeepaspect","-resolution","704x446","-samplerate","48000","","-cart","/emulator/atari_2600_e.t._-_the_extra-terrestrial_1982_atari_jerome_domurat_howard_scott_wa.bin"],"wasmBinary":{}}
+));             
+      emulator.start({ waitAfterDownloading: true });
+      if(screen.availWidth < screen.availHeight){
+        alert('很抱歉，无法在手机端使用该模拟器')
+        location.replace('/vm/index.html')
+      }
+    </script>
+    
+  </body>
+</html>

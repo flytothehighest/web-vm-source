@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="在网页上运行的虚拟机,运行的RAM(内存)最多为 2GB" >
+    <meta name="keywords" content="虚拟机,网页虚拟机,在线虚拟机,免费虚拟机">
+    <meta http-equiv="content-type" content="text/html;charset=utf-8">
+    <title>网页虚拟机主页 | Reducedradius的工具页面</title>
+    <script src="/global.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name='apple-mobile-web-app-capable' content='yes' />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="index, follow">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body{
+            color: #e8e8e8 !important;
+            background-color: #0a0a0a;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        a:not(.mdui-dialog > * > *){
+            text-decoration: none;
+            color: #64b5f6 !important;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+            position: relative;
+        }
+        a:hover:not(.mdui-dialog > * > *){
+            color: #90caf9 !important;
+            text-shadow: 0 0 8px rgba(100, 181, 246, 0.5);
+        }
+        a:not(.mdui-dialog > *):after{
+            content: " ↗";
+            font-size: 0.8em;
+            opacity: 0.7;
+        }
+        img{
+            max-height: 30px !important;
+            vertical-align: middle;
+        }
+        h2 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(100, 181, 246, 0.3);
+        }
+        h3 {
+            color: #b0bec5;
+            font-size: 16px;
+            font-weight: 400;
+            margin: 16px 0 8px;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #2a2a2a;
+            margin: 24px 0;
+        }
+        button {
+            background: linear-gradient(135deg, #1e3a5f 0%, #152a42 100%);
+            border: 1px solid #2a4a6b;
+            color: #e8e8e8;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            margin: 4px;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #2a4a6b 0%, #1e3a5f 100%);
+            border-color: #3a5a7b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(100, 181, 246, 0.2);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        input[type="text"],
+        input[type="number"] {
+            background: #151515;
+            border: 1px solid #2a2a2a;
+            color: #e8e8e8;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+        }
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #64b5f6;
+            box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.15);
+        }
+        input[type="number"] {
+            width: 80px;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .section {
+            margin: 24px 0;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border: 1px solid #1a1a1a;
+        }
+        .section-title {
+            color: #90caf9;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::before {
+            content: "";
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #64b5f6, #1e88e5);
+            border-radius: 2px;
+        }
+        p {
+            color: #b0bec5;
+            margin: 12px 0;
+        }
+        b, strong {
+            color: #fff;
+        }
+        span {
+            color: #b0bec5;
+        }
+        noscript {
+            color: #ef5350;
+            font-weight: 500;
+            padding: 12px;
+            background: rgba(239, 83, 80, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(239, 83, 80, 0.3);
+            display: block;
+            margin: 16px 0;
+        }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            h2 { font-size: 22px; }
+            button { padding: 12px 16px; width: 100%; text-align: left; }
+            .button-group { flex-direction: column; }
+            input[type="number"] { width: 100%; }
+        }
+        canvas#canvas {
+            z-index: -1 !important;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas" style="z-index: -99;position: absolute;top:0;left:0;width: 100vw;height: 100vh;"></canvas>
+<h2 style="color:whitesmoke;font-size: 30px" >欢迎使用网页虚拟机(页面版本:V1.8.0)</h2>
+<h3>所有虚拟机均基于<a href="https://webassembly.org/">WebAssembly</a>构建,特别注意：本项目不是云虚拟机、不是纯前端框架（只运用JS（vue,React）,CSS）构建的模拟器</h3>
+<h3 hidden><span style="color:red;">*</span>注意：您现在处于手机端或手机模拟器,平板电脑中（即移动设备）,该页面可能使用不便</h3>
+<a href="feedback.html">有Bug？欢迎反馈（注意：BUG不是指虚拟机本身库的问题）</a>
+<br />
+<noscript>请打开JavaScript运行本应用</noscript>
+<h3 style="color: white;">当前可用模拟器列表</h3>
+<hr />1.V86 虚拟机（V86发行版本:20261018，运行加载不超过20MB,使用AI进行优化）<br />
+<img src="v86.png" alt="v86logo"><br />
+<a href="./linux.html">Linux(Build root)终端</a>
+<br /><br />
+<a href="./snowdrop.html">Snowdrop OS</a>
+<br><br />
+<a href="dos.html">xcom模拟器</a>
+<br><br />
+<a href="node.html">Node OS(开机即运行Node.js)模拟器</a>
+<br><br />
+<a href="win1.html">Microsoft Windows 1&2模拟器</a>
+<br><br />
+<a href="./kolibri.html">kolibri OS（新版build）模拟器</a>
+<br><br />
+<a href="./flappy.html">Floppy Bird（Floppy指软盘；是Flappy Bird 在软盘运行版本）模拟器</a>
+<br><br />
+<hr />
+
+<span>特殊内容</span><br><br />
+<a href="./cat.html" style="opacity: .9;">彩虹猫（非带有计时版本）</a>
+<br /><br />
+<a href="./custom.html">自定义虚拟机（现在该功能已修复，可以正常运行了~）</a>
+<br /><br />
+--------------------------------------2.其它虚拟机/MAME模拟------------------------<br />
+<img src="vmac.png" alt="vmac" style="object-fit: fill;">
+<br />
+<span style="font-size: 20px;">最近发现本站点访问人数激增⚠️⚠️为防止滥用造成大量带宽损耗，本页面的Mini vMac模拟器<b style="color:white;font-weight:900">自2026年12月起仅允许您总共使用5次，超额将自动停止。若您仍想继续使用，请在对应模拟器官网（https://www.gryphel.com/c/minivmac/index.html）下载可执行文件后继续使用。</b>⚠️⚠️</span>
+<br /><br />
+<a href="boxedwine/test.html">Boxed Wine(需下载38.2MB内容，可运行古早Win16/32程序<br />，但BUG多，时不时崩溃；版本2026R1_multithread)</a>
+<br /><br />
+<a href="mac6/index.html">Mac 6.0.7中文版（29.5MB）</a>
+<br /><br />
+<a href="mac7/index.html">Mac 7.0.1中文版（内置数十款软件；共加载45.1MB）</a>
+<br /><br />
+<a href="mac6/introduce.html">Mac II Tour（29.5MB）</a>
+<br /><br />
+<a href="ATARI/index.html">TOS 1.04(Atari GEM,1989版)</a>
+<br /><br />
+--古早“极差”的游戏（使用MAME(https://github.com/mamedev/mame)模拟器，资料及各种模拟装置均仅仅为个人<b>互联网内</b>收集）---
+<br /><br />
+<a href="sqij/index.html">移植版SQIJ！(1986，一个根本无法玩的游戏)模拟器（23.2MB）</a>
+<br /><br />
+<a href="sqij/custom.html">ZX Spectrum自定义文件(.z80)运行（23.2MB）</a>
+<br /><br />
+<a href="et/index.html">Atari 2600 E.T.(1982)模拟器</a>
+<br /><br />
+<a href="vectrex/index.html">Vectrex（发行为GCE,1982，矢量图形渲染游戏）模拟器（共20MB）</a><br /><br />
+------------------------------------------------
+<br />
+<a href="Apple2TS/index.html">Apple IIe模拟器</a><br /><br />
+
+3.相关内容
+<br /><br />
+<a onclick="location.replace(`/license.html#/vm/help.md`)">帮助&许可</a>
+<br /><br />
+<a onclick="location.replace('/license.html#/vm/other.md')">模拟器说明&截图</a>
+<br /><br />
+<a href="/DOSBOX">DOSBOX页面（内置UCDOS&早期病毒&小游戏等）</a>
+<br /><br />
+<button onclick="confirm('确定要永久删除背景吗？')?localStorage.setItem('rembg',true)&&document.querySelector('canvas').remove():0">移除背景（刷新生效）</button>
+<br /><br />
+<button onclick="location.replace('/home.html')">返回主页面</button>
+<br /><br />
+<p style="color:wheat">本页面支持使用了<a href="https://github.com/copy/v86" target="_blank">v86</a>库和James Friend<a href="https://github.com/jsdf/pce">PCE JS库</a>,以及<a href="https://github.com/db48x/emularity">emularity库</a>等，页面经AI美化处理。
+此页面所涉及页面不是云系统，而是在本地运行的虚拟机。除标识“中文版”外，其他因网页运行代码受限均为纯英文。<br />MAME 是 Gregory Ember 的注册商标。如您担心本页面隐私问题，可参见<a onclick="location.replace('/license.html#/widget/policy.md')">ReducedRadius站点隐私政策</a></p>
+<p style="color:wheat">上次修改：2026/11/22（提交更改时间）,by ReducedRadius(https://github.com/flytothehighest);背景使用Three.js,运行背景的源代码并非作者本人撰写，该背景仅在您的操作系统内存高于一定值(8GB)时运行。</p>
+<script>
+    screen.width < screen.height?document.querySelector('h2').hidden = false:0;
+window.addEventListener("load",function(){
+    setTimeout(() => {
+        if(localStorage.length  == 1){
+      mdui.alert(`检测到似乎是您的设备第一次访问本页面，建议您看一看本页下面的 “帮助&许可“。有何问题也可在反馈页面下进行哦~另外，为防止滥用造成大量带宽损耗，本页面的Mac虚拟机<b style="color:black;font-weight:900">仅允许您使用10次，超额将自动停止</b>`,"欢迎使用网页虚拟机")
+      localStorage.setItem('vm',true)
+    }
+    }, 1200);
+})
+</script>
+<script type="module">
+    import LiquidBackground from "/library/js/liquid.js"
+if(navigator.deviceMemory >= 8&&!localStorage.getItem('rembg')){
+    const app = LiquidBackground(document.getElementById('canvas'))
+    window.app =app;
+    app.loadImage('/assets/black.png')
+    app.liquidPlane.material.metalness = 0.75
+    app.liquidPlane.material.roughness = 0.25
+    app.liquidPlane.uniforms.displacementScale.value = 5
+    app.setRain(true)
+    app.setRainTime(.8)
+}
+</script>
+<span>使用本站此内容即表明您同意本站的<a href="/license.html#/widget/policy.md">《隐私政策》</a></span>
+</body>
+</html>

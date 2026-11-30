@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="description" content="Mac 7的 Mini vMac模拟器(机型为 MacPlus)。">
+    <script src="/global.js"></script>
+    <title></title>
+	<style>
+		#controls {
+		display: inline-block;
+		vertical-align: top;
+		margin-top: 30px;
+		margin-right: 20px;
+      }
+	</style>
+  </head>
+  <body>
+	<span id='controls'>
+		<span> <input type="button"  value="返回" onclick="location.replace('../')">
+      <input type="button" value="全屏" onclick="Module.requestFullscreen(true, false)">
+      注意：当前机型更老（Macintosh Plus，显示“您可以关掉机器的电源”即关机成功）,运行可能较慢;部分渲染需用颜色的软件无法使用。
+      <button onclick="
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:17}));//Ctrl
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:83}));//S
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:83}));//S
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:53}));//5
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:53}));//5
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:17}));
+   ">提速至32x</button>
+   <button onclick="
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:17}));//Ctrl
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:83}));//S
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:83}));//S
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:50}));//2
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:50}));//2
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:17}));
+   ">默认运行速度</button>
+   <button onclick="
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:17}));//Ctrl
+   SDL.receiveEvent(new KeyboardEvent('keydown',{keyCode:77}));
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:77}));
+   SDL.receiveEvent(new KeyboardEvent('keyup',{keyCode:17}));
+   ">放大/缩小</button>
+		</span>
+	</span>
+
+    <canvas id="canvas" style="display: block; margin: 0 auto;" ></canvas>
+    <script type="text/javascript" src="/DOSBOX/es6-promise.js"></script>
+    <script type="text/javascript" src="/DOSBOX/browserfs.min.js"></script>
+    <script type="text/javascript" src="loader.js"></script>
+    <script type="text/javascript">
+       if(!localStorage.getItem('mac_times')){
+         localStorage.setItem('mac_times',1)
+      }else{
+        localStorage.setItem('mac_times',1+Number(localStorage.getItem('mac_times')))
+       if(Number(localStorage.getItem('mac_times')) > 5){
+        window.stop()
+         document.body.remove();
+         window.fetch = undefined;
+         window.XMLHttpRequest = undefined;
+         document.documentElement.innerText = ('您已超过本页面访问限额。若您想要继续，您可以下载minivmac自行模拟，或者联系网页作者：645219231@qq.com以获得重新访问支持。')
+         alert('您已超过本页面访问限额。若您想要继续，您可以下载minivmac自行模拟，或者联系网页作者：645219231@qq.com以获得重新访问支持。')
+       }
+      }
+      var emulator = new Emulator(document.querySelector("#canvas"),
+        null,
+        new NP2Loader(NP2Loader.emulatorJS("minivmac.js"),
+          NP2Loader.emulatorWASM("minivmac.wasm"),
+          NP2Loader.locateAdditionalEmulatorJS(locateAdditionalFiles),
+          NP2Loader.nativeResolution(1080,720),
+          NP2Loader.mountZip("minivmac",
+            NP2Loader.fetchFile("Mac ROM 文件",
+              "vmac.zip")),
+		  NP2Loader.mountZip("minivmac/test7",
+            NP2Loader.fetchFile("磁盘文件",
+              "test6en.zip")),
+		NP2Loader.extraArgs(["/emulator/minivmac/test7/a.dsk"])
+			  ));
+			  
+      emulator.start({ waitAfterDownloading: true });
+      
+
+      function locateAdditionalFiles(filename) {
+        if (filename === "dosbox.html.mem") {
+          return "emulators/em-dosbox/dosbox-sync.mem";
+        }
+        return "emulators/np2/"+ filename;
+      }
+     
+    </script>
+
+  </body>
+</html>
