@@ -6,6 +6,8 @@
     <meta http-equiv="content-type" content="text/html;charset=utf-8">
     <title>网页虚拟机主页 | Reducedradius的工具页面</title>
     <script src="/global.js"></script>
+    <script src="lib/mdui.min.js"></script>
+    <link rel="stylesheet" href="lib/mdui.min.css">
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
     <meta name='apple-mobile-web-app-capable' content='yes' />
     <meta name="format-detection" content="telephone=no" />
@@ -227,15 +229,13 @@
 
 3.相关内容
 <br /><br />
-<a onclick="location.replace(`/license.html#/vm/help.md`)">帮助&许可</a>
+<a onclick="location.replace(`/help.md`)">帮助&许可</a>
 <br /><br />
-<a onclick="location.replace('/license.html#/vm/other.md')">模拟器说明&截图</a>
-<br /><br />
-<a href="/DOSBOX">DOSBOX页面（内置UCDOS&早期病毒&小游戏等）</a>
+<a onclick="location.replace('/other.md')">模拟器说明&截图</a>
 <br /><br />
 <button onclick="confirm('确定要永久删除背景吗？')?localStorage.setItem('rembg',true)&&document.querySelector('canvas').remove():0">移除背景（刷新生效）</button>
 <br /><br />
-<button onclick="location.replace('/home.html')">返回主页面</button>
+<button onclick="location.replace('//reducedradius.netlify.app/home.html')">返回主页面</button>
 <br /><br />
 <p style="color:wheat">本页面支持使用了<a href="https://github.com/copy/v86" target="_blank">v86</a>库和James Friend<a href="https://github.com/jsdf/pce">PCE JS库</a>,以及<a href="https://github.com/db48x/emularity">emularity库</a>等，页面经AI美化处理。
 此页面所涉及页面不是云系统，而是在本地运行的虚拟机。除标识“中文版”外，其他因网页运行代码受限均为纯英文。<br />MAME 是 Gregory Ember 的注册商标。如您担心本页面隐私问题，可参见<a onclick="location.replace('/license.html#/widget/policy.md')">ReducedRadius站点隐私政策</a></p>
@@ -245,7 +245,7 @@
 window.addEventListener("load",function(){
     setTimeout(() => {
         if(localStorage.length  == 1){
-      mdui.alert(`检测到似乎是您的设备第一次访问本页面，建议您看一看本页下面的 “帮助&许可“。有何问题也可在反馈页面下进行哦~另外，为防止滥用造成大量带宽损耗，本页面的Mac虚拟机<b style="color:black;font-weight:900">仅允许您使用10次，超额将自动停止</b>`,"欢迎使用网页虚拟机")
+      mdui.alert(`检测到似乎是您的设备第一次访问本页面，建议您看一看本页下面的 “帮助&许可“。`,"欢迎使用网页虚拟机")
       localStorage.setItem('vm',true)
     }
     }, 1200);
